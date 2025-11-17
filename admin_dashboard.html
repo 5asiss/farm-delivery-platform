@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자: 통합 운영 대시보드</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f0f4f8; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #1a237e; text-align: center; margin-bottom: 30px; }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-left: 5px solid #1a237e;
+        }
+        .stat-value { font-size: 2.5em; font-weight: bold; color: #303f9f; }
+        .stat-label { color: #666; margin-top: 5px; }
+        
+        .main-table-section h2 { color: #3949ab; border-bottom: 2px solid #3949ab; padding-bottom: 5px; margin-bottom: 15px; }
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .order-table th, .order-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .order-table th {
+            background-color: #e8eaf6;
+            color: #333;
+            font-weight: bold;
+        }
+        .status-ready { color: #1e88e5; font-weight: bold; }
+        .status-picking { color: #ffb300; font-weight: bold; }
+        .status-delivery { color: #43a047; font-weight: bold; }
+        .btn-assign {
+            background-color: #4caf50; /* 초록색: 배정 */
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .btn-assign:hover { background-color: #388e3c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📈 농산물 통합 플랫폼: 관리자 대시보드</h1>
+    
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-value">55</div>
+            <div class="stat-label">오늘의 총 주문 건수</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">12</div>
+            <div class="stat-label">집화 대기 중 (신속 배차 필요)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">43</div>
+            <div class="stat-label">배송 진행 중인 건수</div>
+        </div>
+    </div>
+    
+    <div class="main-table-section">
+        <h2>📦 전체 주문/배차 현황</h2>
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>주문번호</th>
+                    <th>상품명</th>
+                    <th>집화지</th>
+                    <th>배송지</th>
+                    <th>현 상태</th>
+                    <th>담당 기사</th>
+                    <th>작업</th>
+                </tr>
+            </thead>
+            <tbody id="order-list">
+                <tr id="admin-order-1">
+                    <td>#B2025-101</td>
+                    <td>꿀 사과 5kg</td>
+                    <td>XX농장</td>
+                    <td>서울 강남구</td>
+                    <td class="status-ready">주문 접수 완료</td>
+                    <td id="driver-1">배정 전</td>
+                    <td><button class="btn-assign" onclick="assignDriver(1, '홍길동')">기사 배정</button></td>
+                </tr>
+                <tr id="admin-order-2">
+                    <td>#B2025-102</td>
+                    <td>유기농 쌀 10kg</td>
+                    <td>청정쌀단지</td>
+                    <td>부산 해운대구</td>
+                    <td class="status-picking">집화/배차 완료</td>
+                    <td id="driver-2">김철수 기사</td>
+                    <td><button class="btn-assign" style="background-color: #6c757d;" disabled>배정 완료</button></td>
+                </tr>
+                <tr id="admin-order-3">
+                    <td>#B2025-103</td>
+                    <td>제철 쌈채소</td>
+                    <td>행복농장</td>
+                    <td>인천 연수구</td>
+                    <td class="status-delivery">배송 진행 중</td>
+                    <td id="driver-3">이영희 기사</td>
+                    <td><button class="btn-assign" style="background-color: #6c757d;" disabled>배정 완료</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    /* * [초등학생도 이해할 수 있는 코딩 설명]
+     * 관리자가 '기사 배정' 버튼을 누르면 화면의 내용이 바뀌는 코드입니다.
+     */
+    function assignDriver(orderNum, driverName) {
+        // 1. 해당 주문의 테이블 행을 찾습니다.
+        const orderRow = document.getElementById('admin-order-' + orderNum);
+        
+        // 2. 기사 이름이 들어갈 칸을 찾아서 이름을 넣습니다.
+        const driverCell = document.getElementById('driver-' + orderNum);
+        driverCell.textContent = driverName + ' 기사';
+        
+        // 3. '현 상태' 칸을 '집화/배차 완료'로 바꿉니다.
+        orderRow.querySelector('.status-ready').className = 'status-picking';
+        orderRow.querySelector('.status-picking').textContent = '집화/배차 완료';
+        
+        // 4. '기사 배정' 버튼을 비활성화하고 색깔을 바꿉니다.
+        const assignButton = orderRow.querySelector('.btn-assign');
+        assignButton.textContent = '배정 완료';
+        assignButton.style.backgroundColor = '#6c757d'; // 회색으로 변경
+        assignButton.disabled = true;
+        
+        alert('✅ 주문 #' + orderNum + ' 건을 ' + driverName + ' 기사에게 성공적으로 배정했습니다.');
+        
+        // (참고: 실제 플랫폼에서는 이 배정 정보가 기사용 페이지에 실시간으로 나타나야 합니다!)
+    }
+</script>
+
+</body>
+</html>

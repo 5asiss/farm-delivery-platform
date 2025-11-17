@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객용: 농산물 주문 페이지</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #e8f5e9; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: #2e7d32; text-align: center; margin-bottom: 30px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); }
+        .product-img { width: 100%; height: 200px; object-fit: cover; background-color: #ccc; }
+        .product-title { font-size: 1.2em; color: #388e3c; margin: 10px 0 5px; }
+        .product-price { font-size: 1.5em; color: #d32f2f; font-weight: bold; margin-bottom: 10px; }
+        .btn-add {
+            background-color: #ff9800; /* 주황색: 장바구니 */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .btn-add:hover { background-color: #fb8c00; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌱 신선한 농산물 직거래 마켓</h1>
+    <div class="product-grid">
+
+        <div class="product-card">
+            <div class="product-img"></div>
+            <div class="product-info">
+                <div class="product-title">꿀 사과 5kg (특품)</div>
+                <p>당일 수확, 산지 직송</p>
+                <div class="product-price">25,000원</div>
+                <button class="btn-add" onclick="addToCart('사과', 25000)">장바구니 담기</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img"></div>
+            <div class="product-info">
+                <div class="product-title">유기농 쌀 10kg</div>
+                <p>무농약 인증, 철원 오대미</p>
+                <div class="product-price">42,000원</div>
+                <button class="btn-add" onclick="addToCart('쌀', 42000)">장바구니 담기</button>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img"></div>
+            <div class="product-info">
+                <div class="product-title">제철 쌈채소 세트</div>
+                <p>농부가 직접 수확, 신선 보장</p>
+                <div class="product-price">12,000원</div>
+                <button class="btn-add" onclick="addToCart('쌈채소', 12000)">장바구니 담기</button>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img"></div>
+            <div class="product-info">
+                <div class="product-title">탱글탱글 대추 방울토마토</div>
+                <p>GAP 인증, 1kg 박스</p>
+                <div class="product-price">15,000원</div>
+                <button class="btn-add" onclick="addToCart('토마토', 15000)">장바구니 담기</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function addToCart(productName, price) {
+        alert('✅ ' + productName + ' (' + price.toLocaleString() + '원) 상품이 장바구니에 담겼습니다.');
+        // 실제로는 이 곳에서 장바구니 목록을 서버에 저장하는 코드가 실행됩니다.
+    }
+</script>
+
+</body>
+</html>

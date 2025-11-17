@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배송 기사용: 작업 배정 페이지</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #2e8b57; text-align: center; margin-bottom: 30px; }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-left: 5px solid #2e8b57;
+        }
+        .card h3 { color: #333; margin-top: 0; }
+        .card p { color: #666; font-size: 0.9em; margin: 5px 0; }
+        .status { font-weight: bold; margin-top: 10px; display: block; }
+        .btn-accept {
+            background-color: #007bff; /* 파란색: 접수 가능 */
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+            float: right;
+        }
+        .btn-accepted {
+            background-color: #6c757d; /* 회색: 접수 완료 */
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: not-allowed;
+            float: right;
+        }
+        .clearfix::after { content: ""; clear: both; display: table; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛵 배송 기사님, 오늘의 작업 배정 목록입니다!</h1>
+
+    <div class="card clearfix" id="order-1">
+        <h3>✅ 주문 번호: #A20251117-001</h3>
+        <p>📦 상품: 유기농 사과 5kg</p>
+        <p>🚩 집화지: XX 농장 (경기도 이천)</p>
+        <p>📍 배송지: 서울시 강남구 **아파트</p>
+        <span class="status" data-status="available">상태: **배정됨 - 접수 대기 중**</span>
+        <button class="btn-accept" onclick="acceptOrder(1)">접수하기</button>
+    </div>
+
+    <div class="card clearfix" id="order-2">
+        <h3>🔒 주문 번호: #A20251117-002</h3>
+        <p>📦 상품: 당일 수확 쌈채소 세트</p>
+        <p>🚩 집화지: 행복 채소 농장 (충청도 천안)</p>
+        <p>📍 배송지: 경기도 용인시 ** 오피스텔</p>
+        <span class="status" data-status="accepted">상태: **접수 완료 - OOO 기사 배정**</span>
+        <button class="btn-accepted" disabled>접수 완료</button>
+    </div>
+
+    <div class="card clearfix" id="order-3">
+        <h3>✅ 주문 번호: #A20251117-003</h3>
+        <p>📦 상품: 무농약 쌀 10kg</p>
+        <p>🚩 집화지: 청정 쌀 생산 단지 (강원도 철원)</p>
+        <p>📍 배송지: 부산광역시 해운대구 ** 주택</p>
+        <span class="status" data-status="available">상태: **배정됨 - 접수 대기 중**</span>
+        <button class="btn-accept" onclick="acceptOrder(3)">접수하기</button>
+    </div>
+
+</div>
+
+<script>
+    function acceptOrder(orderId) {
+        const orderCard = document.getElementById('order-' + orderId);
+        const acceptButton = orderCard.querySelector('.btn-accept');
+        const statusSpan = orderCard.querySelector('.status');
+        
+        // 버튼과 상태 변경
+        acceptButton.className = 'btn-accepted'; 
+        acceptButton.textContent = '접수 완료';
+        acceptButton.disabled = true;
+        statusSpan.textContent = '상태: **접수 완료 - (나) 기사 배정**';
+        
+        alert('🎉 주문 #' + orderId + ' 건을 성공적으로 접수했습니다! 바로 집화지로 출발해주세요.');
+    }
+</script>
+
+</body>
+</html>
